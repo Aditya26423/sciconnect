@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SciConnect — Academic Collaboration Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="db-banner" class="db-banner hidden" role="alert">
+  <span>The database is unreachable. Check that your CognoDB instance is running and your .env credentials are correct.</span>
+  <button id="retry-health">Retry</button>
+</div>
+
+<header class="header">
+  <div class="header-brand">
+    <span class="brand-mark">§</span>
+    <h1>SciConnect</h1>
+  </div>
+  <p class="tagline">An atlas of who has worked with whom, who advised whom, and which ideas cite which.</p>
+  <div class="header-search">
+    <input id="search-input" type="text" placeholder="Search researchers by name…" autocomplete="off" />
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar" aria-label="Researcher directory">
+    <div class="filter-row">
+      <label class="filter-field">
+        <span>Topic</span>
+        <select id="topic-filter"><option value="">All topics</option></select>
+      </label>
+      <label class="filter-field">
+        <span>Institution</span>
+        <select id="institution-filter"><option value="">All institutions</option></select>
+      </label>
+    </div>
+
+    <div class="drawer-label"><span>Card Catalog</span><span id="result-count" class="drawer-count"></span></div>
+    <ul id="researcher-list" class="researcher-list" aria-live="polite">
+      <li class="skeleton-row"></li>
+      <li class="skeleton-row"></li>
+      <li class="skeleton-row"></li>
+      <li class="skeleton-row"></li>
+      <li class="skeleton-row"></li>
+    </ul>
+  </aside>
+
+  <section class="canvas-wrap" aria-label="Collaboration network">
+    <div class="canvas-toolbar">
+      <div class="legend" id="legend"></div>
+      <div class="canvas-actions">
+        <button id="reset-view-btn" class="ghost-btn" title="Reset zoom and clear highlighted path">Reset view</button>
+      </div>
+    </div>
+    <div id="canvas-status" class="canvas-status">Loading the collaboration network…</div>
+    <svg id="graph-svg"></svg>
+  </section>
+
+  <aside class="detail-panel" aria-label="Researcher detail">
+    <div id="detail-empty" class="catalog-empty">
+      <div class="catalog-empty-mark">✎</div>
+      <p>Select a researcher from the graph or the card catalog to pull their file.</p>
+    </div>
+
+    <div id="detail-card" class="catalog-card hidden">
+      <!-- populated by app.js -->
+    </div>
+  </aside>
+
+</main>
+
+<div id="paper-modal" class="modal-backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button id="close-modal" class="modal-close" aria-label="Close">×</button>
+    <div id="paper-modal-body"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
